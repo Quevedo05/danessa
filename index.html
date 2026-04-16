@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dannesa Panadería Gourmet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Lato:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #faf8f3;
+            color: #2c3e3c;
+            line-height: 1.6;
+        }
+
+        :root {
+            --primary-green: #3d5c3a;
+            --light-green: #6b8f63;
+            --cream: #f5f0e6;
+            --warm-white: #faf8f3;
+            --coffee-brown: #8B5E3C;
+            --text-dark: #2c3e3c;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(245, 240, 230, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            font-family: 'Playfair Display', serif;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-logo:hover {
+            opacity: 0.8;
+        }
+
+        .nav-logo svg {
+            width: 45px;
+            height: 45px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary-green);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--light-green);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1.5rem;
+                padding: 1rem 2rem;
+            }
+            .nav-links {
+                flex-direction: column;
+                gap: 0.8rem;
+                text-align: center;
+            }
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f5f0e6 0%, #faf8f3 50%, #f0ebe0 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 3rem 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(107, 143, 99, 0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(61, 92, 58, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 700px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-logo {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 2.5rem;
+            animation: fadeIn 1s ease-out 0.2s backwards;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--primary-green);
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--coffee-brown);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            line-height: 1.9;
+            font-style: italic;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            font-family: 'Lato', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-green);
+            color: white;
+            box-shadow: 0 4px 20px rgba(61, 92, 58, 0.25);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--light-green);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(61, 92, 58, 0.35);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary-green);
+            border: 2px solid var(--primary-green);
+            box-shadow: 0 2px 10px rgba(61, 92, 58, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-green);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(61, 92, 58, 0.25);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            .hero p {
+                font-size: 1.1rem;
+            }
+            .hero-cta {
+                gap: 1rem;
+            }
+        }
+
+        /* ANIMACIONES */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        /* SECCIONES */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--primary-green);
+            margin-bottom: 4rem;
+            text-align: center;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        /* NOSOTROS */
+        #nosotros {
+            background-color: #fff;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary-green);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 1.8rem;
+            line-height: 1.9;
+        }
+
+        .about-highlight {
+            background: linear-gradient(135deg, var(--primary-green) 0%, #2d4427 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 12px;
+            font-style: italic;
+            font-size: 1.15rem;
+            line-height: 1.9;
+            box-shadow: 0 8px 30px rgba(61, 92, 58, 0.2);
+        }
+
+        .about-highlight p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95rem;
+            opacity: 0.95;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            section h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        /* PRODUCTOS */
+        #productos {
+            background-color: #fff;
+        }
+
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .producto-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--light-green);
+            text-align: center;
+        }
+
+        .producto-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 12px 40px rgba(61, 92, 58, 0.18);
+            border-top-color: var(--primary-green);
+        }
+
+        .producto-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .producto-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .producto-card p {
+            color: var(--text-dark);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 1.8rem;
+        }
+
+        .producto-variants {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            align-items: center;
+            color: var(--coffee-brown);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* ESPECIALIDADES */
+        #especialidades {
+            background-color: #fff;
+        }
+
+        .especialidades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .especialidad-card {
+            text-align: center;
+            padding: 2.5rem;
+            background: linear-gradient(135deg, #f5f0e6 0%, #fff 100%);
+            border-radius: 12px;
+            border-left: 5px solid var(--coffee-brown);
+            transition: all 0.3s;
+        }
+
+        .especialidad-card:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .especialidad-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .especialidad-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        .especialidad-card p {
+            color: var(--text-dark);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        /* POR QUÉ ELEGIRNOS */
+        .por-que-section {
+            background: linear-gradient(135deg, var(--primary-green) 0%, #2d4427 100%);
+            color: white;
+        }
+
+        .por-que-section h2 {
+            color: white;
+            margin-bottom: 4rem;
+        }
+
+        .por-que-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .por-que-item {
+            padding: 0;
+        }
+
+        .por-que-item h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .por-que-item p {
+            font-size: 1rem;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        /* TESTIMONIOS */
+        .testimonios-section {
+            background-color: #fff;
+        }
+
+        .testimonios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .testimonio-card {
+            background: linear-gradient(135deg, #f5f0e6 0%, #fff 100%);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+
+        .testimonio-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .testimonio-stars {
+            color: var(--primary-green);
+            margin-bottom: 1.2rem;
+            font-size: 1.3rem;
+        }
+
+        .testimonio-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .testimonio-author {
+            color: var(--primary-green);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        /* CATERING */
+        .catering-section {
+            background: linear-gradient(135deg, #f5f0e6 0%, #fff 100%);
+        }
+
+        .catering-box {
+            background: white;
+            padding: 3.5rem;
+            border-radius: 12px;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+            border-left: 6px solid var(--primary-green);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .catering-box h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-green);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .catering-box p {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+            line-height: 1.9;
+        }
+
+        .catering-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+
+        .catering-item {
+            text-align: center;
+        }
+
+        .catering-item-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .catering-item p {
+            color: var(--primary-green);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .catering-cta {
+            text-align: center;
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .catering-cta p {
+            color: var(--coffee-brown);
+            font-weight: 600;
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        /* HORARIOS */
+        #horarios {
+            background: linear-gradient(135deg, var(--primary-green) 0%, #2d4427 100%);
+            color: white;
+        }
+
+        #horarios h2 {
+            color: white;
+        }
+
+        .horarios-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .horario-block {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+        }
+
+        .horario-block h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+        }
+
+        .horario-block p {
+            font-size: 1.4rem;
+            font-weight: 500;
+            opacity: 0.98;
+        }
+
+        @media (max-width: 768px) {
+            .horarios-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        /* CONTACTO */
+        #contacto {
+            background-color: #fff;
+            text-align: center;
+        }
+
+        .contacto-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contacto-content p {
+            font-size: 1.15rem;
+            color: var(--text-dark);
+            margin-bottom: 2.5rem;
+            line-height: 1.9;
+        }
+
+        .contacto-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .contacto-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1.1rem 2.5rem;
+            background-color: var(--primary-green);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(61, 92, 58, 0.2);
+        }
+
+        .contacto-links a:hover {
+            background-color: var(--light-green);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(61, 92, 58, 0.3);
+        }
+
+        /* FOOTER */
+        footer {
+            background: linear-gradient(135deg, var(--primary-green) 0%, #2d4427 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem 2rem;
+            font-size: 0.95rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2.5rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .footer-section p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            line-height: 1.7;
+        }
+
+        footer a {
+            color: #e8d4c8;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        footer a:hover {
+            opacity: 0.8;
+        }
+
+        .footer-bottom p {
+            margin: 0.5rem 0;
+            opacity: 0.85;
+            font-size: 0.9rem;
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--warm-white);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--light-green);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-green);
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav>
+        <a href="#hero" class="nav-logo">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="48" fill="none" stroke="#3d5c3a" stroke-width="2"/>
+                <text x="50" y="65" font-size="45" font-weight="bold" fill="#3d5c3a" text-anchor="middle" font-family="serif">D</text>
+                <path d="M 55 35 Q 65 40 68 50 Q 65 45 55 48" fill="#3d5c3a" opacity="0.8"/>
+            </svg>
+            Dannesa
+        </a>
+        <ul class="nav-links">
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#productos">Productos</a></li>
+            <li><a href="#especialidades">Especialidades</a></li>
+            <li><a href="#horarios">Horarios</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <svg class="hero-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="48" fill="#3d5c3a" stroke="white" stroke-width="3"/>
+                <text x="50" y="65" font-size="50" font-weight="bold" fill="white" text-anchor="middle" font-family="serif">D</text>
+                <path d="M 50 30 Q 65 35 70 50 Q 65 42 50 45 Q 35 42 30 50 Q 35 35 50 30" fill="white" opacity="0.85"/>
+            </svg>
+            <h1>Dannesa</h1>
+            <p>El arte en panadería fina.<br>Donde cada desayuno se convierte en encuentro.</p>
+            <div class="hero-cta">
+                <a href="#productos" class="btn btn-primary">Ver nuestros productos</a>
+                <a href="https://maps.app.goo.gl/5ddA6SSxtYjsbadR7" target="_blank" class="btn btn-secondary">Cómo llegar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section id="nosotros">
+        <h2>Nuestra historia</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Desde hace más de 10 años</h3>
+                <p>Dannesa Panadería Gourmet nace en 2013 de la pasión de Carlos, nuestro maestro panadero, quien estudió en Francia durante 5 años perfeccionando el arte de la panadería francesa tradicional.</p>
+                <p>Cuando volvió, decidió traer esa magia a nuestra ciudad. Hoy contamos con un equipo de 8 profesionales dedicados exclusivamente a elaborar los mejores productos cada día.</p>
+                <p>Cada mañana, antes de que amanezca, nuestro equipo ya está trabajando. Sin prisas, sin atajos. Solo pasión, técnica y los mejores ingredientes.</p>
+            </div>
+            <div class="about-highlight">
+                "El arte en panadería fina. Donde cada desayuno se convierte en encuentro. Calidad que se comparte."
+                <p>
+                    📍 Ubicación: Centro, a 3 cuadras de la plaza principal<br><br>
+                    ⏰ Abierto de 8:00 a 13:00 y de 16:00 a 20:00<br><br>
+                    📞 Contácta para reservas y eventos
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section id="productos">
+        <h2>Nuestros productos</h2>
+        <div class="productos-grid">
+            <div class="producto-card fade-in">
+                <div class="producto-icon">🥐</div>
+                <h3>Danesas</h3>
+                <p>Masa hojaldrada doradita y rellena que da romper. Nuestras danesas son ese gustito que no falla, con capas crujientes que se deshacen en la boca.</p>
+                <div class="producto-variants">
+                    <span>✦ Danesa Clásica — Dulce de leche y crema pastelera</span>
+                    <span>✦ Danesa Frutos Rojos — Mermelada casera y crema</span>
+                </div>
+            </div>
+
+            <div class="producto-card fade-in" style="animation-delay: 0.1s;">
+                <div class="producto-icon">🍪</div>
+                <h3>Cookies Gourmet</h3>
+                <p>Galletas artesanales elaboradas con ingredientes premium seleccionados. Cada cookie es crujiente por fuera y tierna por dentro, con explosión de sabor.</p>
+                <div class="producto-variants">
+                    <span>✦ Cookie Nutella — Chocolate y avellana</span>
+                    <span>✦ Cookie Pistacho — Con pistachos naturales</span>
+                    <span>✦ Cookie Oreo — Doble chocolate</span>
+                </div>
+            </div>
+
+            <div class="producto-card fade-in" style="animation-delay: 0.2s;">
+                <div class="producto-icon">☕</div>
+                <h3>Café Premium</h3>
+                <p>A toda hora y como más te guste. Nuestro café se selecciona de las mejores cosechas y se prepara con la técnica perfecta para extraer todo su aroma.</p>
+                <div class="producto-variants">
+                    <span>✦ Espresso — Intenso y equilibrado</span>
+                    <span>✦ Cappuccino — Espuma perfecta con chocolate</span>
+                    <span>✦ Café con leche — Suave y cremoso</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ESPECIALIDADES -->
+    <section id="especialidades">
+        <h2>Nuestras Especialidades</h2>
+        <div class="especialidades-grid">
+            <div class="especialidad-card fade-in">
+                <div class="especialidad-icon">🌾</div>
+                <h3>Masa Madre</h3>
+                <p>Nuestro pan de masa madre es elaborado con fermentación lenta de 48 horas. Utilizamos cultivos naturales que le dan un sabor único y una textura incomparable.</p>
+            </div>
+
+            <div class="especialidad-card fade-in" style="animation-delay: 0.1s;">
+                <div class="especialidad-icon">🍯</div>
+                <h3>Ingredientes Premium</h3>
+                <p>Solo utilizamos mantequilla francesa, huevos frescos de granja y harinas especiales. Sin conservantes, colorantes ni aditivos artificiales.</p>
+            </div>
+
+            <div class="especialidad-card fade-in" style="animation-delay: 0.2s;">
+                <div class="especialidad-icon">👨‍🍳</div>
+                <h3>Elaboración Artesanal</h3>
+                <p>Cada pieza se elabora a mano con técnicas tradicionales francesas. Nuestros maestros panaderos tienen más de 20 años de experiencia.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- POR QUÉ ELEGIRNOS -->
+    <section class="por-que-section">
+        <h2>¿Por qué elegirnos?</h2>
+        <div class="por-que-grid">
+            <div class="por-que-item">
+                <h3>✓ Calidad Garantizada</h3>
+                <p>Cada producto es revisado meticulosamente antes de salir de nuestro local. La excelencia no es negociable.</p>
+            </div>
+            <div class="por-que-item">
+                <h3>✓ Ingredientes Frescos</h3>
+                <p>Compramos ingredientes frescos todos los días. Nada es congelado ni procesado industrialmente.</p>
+            </div>
+            <div class="por-que-item">
+                <h3>✓ Tradición Francesa</h3>
+                <p>Técnicas aprendidas directamente de maestros panaderos franceses. Recetas de más de 100 años de tradición.</p>
+            </div>
+            <div class="por-que-item">
+                <h3>✓ Atención Personal</h3>
+                <p>Conocemos a nuestros clientes por nombre. Cada persona recibe un trato especial y personalizado.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section class="testimonios-section">
+        <h2>Lo que dicen nuestros clientes</h2>
+        <div class="testimonios-grid">
+            <div class="testimonio-card fade-in">
+                <div class="testimonio-stars">★★★★★</div>
+                <p class="testimonio-text">"Es lo mejor que he probado. La danesa me recuerda a la panadería de mi abuela en Francia. Imprescindible en mi desayuno."</p>
+                <p class="testimonio-author">— Martina González</p>
+            </div>
+            <div class="testimonio-card fade-in" style="animation-delay: 0.1s;">
+                <div class="testimonio-stars">★★★★★</div>
+                <p class="testimonio-text">"Vengo todos los días. No hay panadería igual en la ciudad. La atención es increíble y cada producto es una obra de arte."</p>
+                <p class="testimonio-author">— Carlos Mendez</p>
+            </div>
+            <div class="testimonio-card fade-in" style="animation-delay: 0.2s;">
+                <div class="testimonio-stars">★★★★★</div>
+                <p class="testimonio-text">"Hice celebrar mi cumpleaños aquí. Fue perfecto, la comida excepcional y el ambiente tan cálido. ¡Volvemos seguro!"</p>
+                <p class="testimonio-author">— Sofía Rodríguez</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATERING & EVENTOS -->
+    <section class="catering-section">
+        <h2>Catering & Eventos Especiales</h2>
+        <div class="catering-box">
+            <h3>Servicios Personalizados para tu Evento</h3>
+            <p>¿Necesitás catering para tu evento? En Dannesa ofrecemos servicios personalizados para cumpleaños, bodas, empresas y eventos especiales. Nuestro equipo se encarga de todo para que disfrutes de la mejor panadería gourmet.</p>
+            <div class="catering-items">
+                <div class="catering-item">
+                    <div class="catering-item-icon">🎂</div>
+                    <p>Tortas Personalizadas</p>
+                </div>
+                <div class="catering-item">
+                    <div class="catering-item-icon">🍴</div>
+                    <p>Bandejas Gourmet</p>
+                </div>
+                <div class="catering-item">
+                    <div class="catering-item-icon">☕</div>
+                    <p>Servicio de Café</p>
+                </div>
+                <div class="catering-item">
+                    <div class="catering-item-icon">📦</div>
+                    <p>Cajas Personalizadas</p>
+                </div>
+            </div>
+            <div class="catering-cta">
+                <p>Consultanos por presupuesto sin compromiso</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HORARIOS -->
+    <section id="horarios">
+        <h2>Horarios</h2>
+        <div class="horarios-container">
+            <div class="horario-block">
+                <h3>Mañana</h3>
+                <p>8:00 – 13:00</p>
+            </div>
+            <div class="horario-block">
+                <h3>Tarde</h3>
+                <p>16:00 – 20:00</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+        <h2>Encontranos</h2>
+        <div class="contacto-content">
+            <p>Visítanos en nuestro local y vive la experiencia de una verdadera panadería gourmet. Te esperamos para compartir cada bocado especial.</p>
+            <div class="contacto-links">
+                <a href="https://instagram.com/danessa.panaderia" target="_blank">
+                    📱 Instagram
+                </a>
+                <a href="https://maps.app.goo.gl/5ddA6SSxtYjsbadR7" target="_blank">
+                    📍 Google Maps
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>📍 Ubicación</h3>
+                <p>Centro, 3 cuadras de la plaza<br><a href="https://maps.app.goo.gl/5ddA6SSxtYjsbadR7" target="_blank">Ver en Google Maps</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>⏰ Horarios</h3>
+                <p>Lunes a Sábado<br>8:00-13:00 | 16:00-20:00</p>
+            </div>
+            <div class="footer-section">
+                <h3>📱 Síguenos</h3>
+                <p><a href="https://instagram.com/danessa.panaderia" target="_blank">@danessa.panaderia</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Dannesa Panadería Gourmet. Todos los derechos reservados.</p>
+            <p>Panadería artesanal con más de 10 años de tradición y pasión</p>
+        </div>
+    </footer>
+
+    <script>
+        // Fade-in en scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
